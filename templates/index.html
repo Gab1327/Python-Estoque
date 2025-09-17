@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Controle de Estoque</h1>
+            <p>Sistema de cadastro de movimentação de produtos</p>
+        </header>
+
+        <div class="form-section">
+            <h2>Cadastrar Movimentação</h2>
+            <form id="estoqueForm">
+                <div class="form-group">
+                    <label for="nome_usuario">Nome do Usuário:</label>
+                    <input type="text" id="nome_usuario" name="nome_usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nome_produto">Nome do Produto:</label>
+                    <input type="text" id="nome_produto" name="nome_produto" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantidade_entrada">Quantidade Entrada:</label>
+                        <input type="number" id="quantidade_entrada" name="quantidade_entrada" min="0" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantidade_saida">Quantidade Saída:</label>
+                        <input type="number" id="quantidade_saida" name="quantidade_saida" min="0" value="0">
+                    </div>
+                </div>
+
+                <button type="submit">Cadastrar Movimentação</button>
+            </form>
+
+            <div id="mensagem" class="mensagem" style="display: none;"></div>
+        </div>
+
+        <div class="visualizar-section">
+            <h2>Visualizar Estoque</h2>
+            <button id="btnVerEstoque" onclick="carregarEstoque()">Ver Movimentações</button>
+            
+            <div id="tabelaEstoque" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário</th>
+                            <th>Produto</th>
+                            <th>Entrada</th>
+                            <th>Saída</th>
+                            <th>Data/Hora</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
